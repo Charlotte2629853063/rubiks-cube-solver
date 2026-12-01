@@ -1,0 +1,25 @@
+Rubik's Cube solver entry (MIT, LICENSE beside this file).
+
+cube.mjs and twophase.mjs are derived from make.fun's own two-phase 1.0.0
+(the house baseline of rubiks-cube-solver-01-run-20261129, MIT), which is
+itself derived from cubejs 1.3.2 (https://github.com/ldez/cubejs):
+
+cubejs 1.3.2
+  licence    MIT
+  copyright  Copyright (c) 2013-2017 Petri Lehtinen; Copyright (c) 2018 Ludovic Fernandez
+  used       src/cube.coffee's cubie model and face turns (cube.mjs) and
+             src/solve.coffee's two-phase coordinates, move and pruning
+             tables and search (twophase.mjs), ported to ES modules
+
+Changes to twophase.mjs over the baseline: a third phase-1 pruning table
+(flip x twist, the TwistFlip table of min2phase, https://github.com/cs0x7f/min2phase)
+is built at run time and joined into the phase-1 distance, which roughly
+triples the speed of finding short solutions on hard cubes.
+
+solver.mjs, rotations.mjs and main.ts are original work for this entry: the
+probe portfolio (tightened search, inverse cube, whole-cube rotations,
+inverse+rotations, pre-scrambles, deep node-budgeted searches) and the
+deterministic node budget. The probing ideas follow the published
+descriptions of min2phase (Chen Shuang, https://github.com/cs0x7f/min2phase,
+Algorithm.md: different axes, the inverse state, pre-scramble) and of
+Herbert Kociemba's two-phase algorithm.
